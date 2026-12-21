@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzerklärung – E-Rechnung Studio</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fb; color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { max-width: 780px; margin: 0 auto; padding: 48px 22px 70px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 34px 38px; box-shadow: 0 8px 30px rgba(15, 23, 42, .05); }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.3px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+    h2 { font-size: 18px; margin: 26px 0 8px; }
+    p, li { color: #334155; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    .note { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 12px 16px; color: #1e3a8a; font-size: 14.5px; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 22px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>Datenschutzerklärung</h1>
+      <div class="meta">E-Rechnung Studio – Chrome-Erweiterung · Stand: Dezember 2026</div>
+
+      <div class="note">E-Rechnung Studio verarbeitet Rechnungsdaten ausschließlich lokal in deinem Browser. Rechnungs-, Kunden- und Firmendaten werden nicht an uns oder Dritte übertragen.</div>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>Verantwortlich für die Erweiterung E-Rechnung Studio ist der Anbieter unter <a href="https://annmax1983.com">annmax1983.com</a>. Kontakt: über die auf der Website genannten Support-Kanäle.</p>
+
+      <h2>2. Lokale Datenverarbeitung</h2>
+      <p>Die Erweiterung speichert folgende Daten ausschließlich lokal auf deinem Gerät:</p>
+      <ul>
+        <li>Firmendaten, Bankverbindung und Einstellungen (chrome.storage.local)</li>
+        <li>Kundenstammdaten (chrome.storage.local)</li>
+        <li>Rechnungen inklusive erzeugter XML- und PDF-Dateien (IndexedDB des Browsers)</li>
+        <li>einen zufällig erzeugten Installationsbezeichner für die Lizenzbindung</li>
+      </ul>
+      <p>Diese Daten werden nicht an einen Server gesendet, nicht ausgewertet und nicht verkauft. Es werden keine Telemetrie- oder Analysedaten erhoben. Der Export von XML, PDF und Backup-Dateien erfolgt ausschließlich auf deine Aktion hin auf dein Gerät.</p>
+
+      <h2>3. Lizenzaktivierung und -prüfung</h2>
+      <p>Wenn du einen Lizenzschlüssel aktivierst oder eine bestehende Lizenz geprüft wird, sendet die Erweiterung eine Anfrage an <code>https://api.annmax1983.com/api/license</code>. Übermittelt werden:</p>
+      <ul>
+        <li>der Lizenzschlüssel</li>
+        <li>der lokale Installationsbezeichner (Gerätebindung)</li>
+        <li>die Plugin-Kennung <code>erechnung</code></li>
+        <li>technische Browserangaben (Browsername/-version, Sprache, Zeitzone, User-Agent)</li>
+      </ul>
+      <p>Die Verarbeitung dient ausschließlich der Aktivierung und Überprüfung der Lizenz. Ohne aktivierten Lizenzschlüssel findet keine Netzwerkanfrage statt. Eine Prüfung erfolgt höchstens einmal alle zwei Stunden.</p>
+
+      <h2>4. Berechtigungen</h2>
+      <ul>
+        <li><strong>storage / unlimitedStorage</strong>: lokale Speicherung der oben genannten Daten</li>
+        <li><strong>downloads</strong>: Herunterladen von XML-, PDF- und Backup-Dateien</li>
+        <li><strong>Host-Berechtigung api.annmax1983.com</strong>: ausschließlich Lizenzaktivierung und -prüfung</li>
+      </ul>
+      <p>Die Erweiterung nutzt keine Content-Scripts und greift nicht auf besuchte Webseiten, Formulare oder den Browserverlauf zu.</p>
+
+      <h2>5. Kein Remote-Code</h2>
+      <p>Alle Programmteile werden mit dem Erweiterungspaket ausgeliefert. Es wird kein Code von entfernten Servern nachgeladen oder ausgeführt.</p>
+
+      <h2>6. Speicherdauer und Löschung</h2>
+      <p>Lokale Daten bleiben gespeichert, bis du sie löschst. Du kannst die Erweiterung deinstallieren oder die Browserdaten der Erweiterung entfernen; damit werden alle lokalen Daten gelöscht. Exportiere vorher ein Backup, wenn du die Rechnungen weiter benötigst. Für die Lizenzprüfung übermittelte Daten werden nur so lange gespeichert, wie es für die Lizenzverwaltung erforderlich ist.</p>
+
+      <h2>7. Rechtsgrundlage</h2>
+      <p>Die Verarbeitung der Lizenzdaten erfolgt zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Die lokale Verarbeitung von Rechnungsdaten findet statt, um die von dir gewünschte Funktion bereitzustellen.</p>
+
+      <h2>8. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>
+    </div>
+    <footer>E-Rechnung Studio · <a href="https://annmax1983.com/extensions/erechnung">annmax1983.com</a></footer>
+  </main>
+</body>
+</html>

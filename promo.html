@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1400">
+<title>E-Rechnung Studio — Chrome Web Store promotional tile</title>
+<style>
+:root{--accent:#0e3a5c;--accent-2:#0e9f8a;--ink:#0f172a;--body:#475569;--muted:#64748b;--line:#dbe4ea}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1400px;height:560px;overflow:hidden}
+body{background:#f2f7f8;color:var(--body);font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.tile{position:relative;width:1400px;height:560px;overflow:hidden;display:flex;align-items:center;gap:44px;padding:0 76px;background:
+linear-gradient(135deg,#ffffff 0%, color-mix(in srgb, var(--accent) 6%, #ffffff) 52%, color-mix(in srgb, var(--accent-2) 18%, #ffffff) 100%)}
+.tile::before{content:"";position:absolute;right:-130px;top:-190px;width:620px;height:620px;border-radius:50%;border:1px solid color-mix(in srgb, var(--accent) 20%, #ffffff);box-shadow:0 0 0 64px color-mix(in srgb, var(--accent) 5%, rgba(255,255,255,0)),0 0 0 128px color-mix(in srgb, var(--accent-2) 4%, rgba(255,255,255,0));pointer-events:none}
+.tile::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.copy{position:relative;z-index:1;flex:1;min-width:0;max-width:820px}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.brand img{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 18px rgba(15,23,42,.10)}
+.brand b{color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.badge{margin-left:8px;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb, var(--accent-2) 28%, var(--line));background:rgba(255,255,255,.76);color:color-mix(in srgb, var(--accent-2) 72%, #0f172a);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+h1{color:var(--ink);font-size:50px;line-height:1.05;letter-spacing:-.04em;font-weight:800;margin-bottom:12px}
+h1 em{font-style:normal;color:color-mix(in srgb, var(--accent-2) 80%, #0f172a)}
+.sub{max-width:760px;margin-bottom:15px;color:var(--body);font-size:16.5px;line-height:1.5}
+.sub code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--ink);background:color-mix(in srgb, var(--accent-2) 12%, #ffffff);padding:1px 5px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.chip{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.82);color:var(--ink);font-size:12.5px;font-weight:650}
+.plans{display:grid;gap:7px;max-width:790px}
+.plan{display:flex;align-items:flex-start;gap:9px;color:var(--body);font-size:13.5px;line-height:1.45}
+.tag{flex:none;margin-top:1px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb, var(--accent-2) 12%, #ffffff);color:color-mix(in srgb, var(--accent-2) 72%, #0f172a);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.plan.premium .tag{background:var(--accent);color:#fff}
+.visual{position:relative;z-index:1;width:400px;flex:none;display:flex;flex-direction:column;align-items:center;gap:14px}
+.icon-glow{position:absolute;top:-26px;width:250px;height:250px;border-radius:50%;background:color-mix(in srgb, var(--accent-2) 20%, rgba(255,255,255,0));filter:blur(12px);z-index:-1}
+.icon-card{position:relative;width:118px;height:118px;display:grid;place-items:center;border-radius:30px;border:1px solid #fff;background:rgba(255,255,255,.8);box-shadow:0 22px 46px rgba(15,23,42,.16);transform:rotate(-4deg)}
+.icon-card img{width:86px;height:86px;object-fit:contain;border-radius:22px}
+.sheet{width:100%;padding:14px 15px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:0 16px 32px rgba(15,23,42,.11);text-align:left}
+.sheet-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:8px;border-bottom:1.5px solid #0f172a}
+.sheet-title{color:var(--ink);font-size:14px;font-weight:800;letter-spacing:.12em}
+.sheet-no{color:var(--muted);font-size:10.5px;font-weight:700}
+.sheet-to{margin:8px 0 6px;color:var(--body);font-size:11px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td{padding:5px 0;border-top:1px solid #eef2f6;color:var(--body)}
+td.num{text-align:right;color:var(--ink);font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:7px;border-top:1.5px solid #0f172a;color:var(--muted);font-size:11px}
+.sheet-total b{color:var(--ink);font-size:16px;letter-spacing:-.01em}
+.sheet-pills{display:flex;gap:6px;margin-top:10px}
+.pill{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#f1f5f9;color:#475569}
+.pill.ok{background:color-mix(in srgb, var(--accent-2) 13%, #ffffff);color:color-mix(in srgb, var(--accent-2) 72%, #0f172a)}
+.site{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em}
+.foot{position:absolute;left:76px;bottom:20px;z-index:1;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="tile">
+  <div class="copy">
+    <div class="brand"><img src="icons/icon128.png" alt="" width="42" height="42"><b>E-Rechnung Studio</b><span class="badge">Chrome &amp; Edge</span></div>
+    <h1>E-Rechnung schreiben.<br><em>XML und PDF lokal.</em></h1>
+    <p class="sub">Erstellt <code>XRechnung 3.0</code> (UBL, EN 16931) und ein A4-PDF direkt im Browser – mit § 19 UStG, Reverse Charge, Storno (381) und GiroCode. Firmendaten, Kunden und Rechnungen bleiben auf deinem Gerät.</p>
+    <div class="chips"><span class="chip">XRechnung XML</span><span class="chip">PDF mit GiroCode</span><span class="chip">§ 19 &amp; Reverse Charge</span><span class="chip">Storno 381</span><span class="chip">CSV &amp; Backup</span><span class="chip">Ohne Konto</span></div>
+    <div class="plans">
+      <div class="plan"><span class="tag">Free</span><span>3 Rechnungen pro Kalendermonat, alle Kernfunktionen inklusive</span></div>
+      <div class="plan premium"><span class="tag">Pro</span><span>unbegrenzt viele Rechnungen und Firmenlogo auf Rechnung und PDF</span></div>
+    </div>
+  </div>
+  <div class="visual">
+    <span class="icon-glow" aria-hidden="true"></span>
+    <div class="icon-card"><img src="icons/icon128.png" alt="E-Rechnung Studio" width="86" height="86"></div>
+    <div class="sheet">
+      <div class="sheet-head"><span class="sheet-title">RECHNUNG</span><span class="sheet-no">RE-2026-0007</span></div>
+      <div class="sheet-to">Kanalstraße 12 GmbH · Hamburg</div>
+      <table>
+        <tr><td>Barrierefreie Website – Umsetzung</td><td class="num">1.850,00</td></tr>
+        <tr><td>Content-Pflege &amp; Einweisung (3 Std.)</td><td class="num">255,00</td></tr>
+      </table>
+      <div class="sheet-total"><span>Rechnungsbetrag</span><b>2.504,95 €</b></div>
+      <div class="sheet-pills"><span class="pill ok">XRechnung XML</span><span class="pill ok">A4-PDF</span><span class="pill">GiroCode</span><span class="pill">Lokal</span></div>
+    </div>
+    <div class="site">annmax1983.com</div>
+  </div>
+  <div class="foot">Free + optional Pro · Chrome &amp; Edge · Daten bleiben im Browser</div>
+</div>
+</body>
+</html>
