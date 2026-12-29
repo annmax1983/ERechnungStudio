@@ -1,77 +1,350 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datenschutzerklärung – E-Rechnung Studio</title>
-  <style>
-    :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #1d4ed8; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f4f6fb; color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    main { max-width: 780px; margin: 0 auto; padding: 48px 22px 70px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 34px 38px; box-shadow: 0 8px 30px rgba(15, 23, 42, .05); }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.3px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
-    h2 { font-size: 18px; margin: 26px 0 8px; }
-    p, li { color: #334155; }
-    ul { padding-left: 20px; }
-    a { color: var(--accent); }
-    .note { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 12px 16px; color: #1e3a8a; font-size: 14.5px; }
-    footer { color: var(--muted); font-size: 13px; margin-top: 22px; text-align: center; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Rechnung Studio — Privacy Policy</title>
+<meta name="description" content="E-Rechnung Studio privacy policy: invoices, customers and PDFs stay on your device. No analytics, no account; only the optional licence check uses the network.">
+<link rel="icon" href="icons/icon128.png">
+<style>
+:root{
+  --accent:#0e3a5c;
+  --accent-2:#0e9f8a;
+  --bg:#f4f8fa;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --body:#475569;
+  --muted:#64748b;
+  --line:#dbe4ea;
+  --tint:#eaf4f6;
+  --tint:color-mix(in srgb, var(--accent) 8%, #ffffff);
+  --tint-strong:#d6eaf0;
+  --tint-strong:color-mix(in srgb, var(--accent) 14%, #ffffff);
+  --shadow:0 18px 45px rgba(19,34,32,.10);
+  --shadow-soft:0 8px 24px rgba(19,34,32,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;
+  color:var(--body);
+  background:radial-gradient(900px 420px at 100% -8%, color-mix(in srgb, var(--accent-2) 12%, #ffffff) 0%, rgba(255,255,255,0) 70%), var(--bg);
+  font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{font:inherit}
+[hidden]{display:none !important}
+::selection{background:color-mix(in srgb, var(--accent) 22%, #ffffff);color:var(--ink)}
+:focus-visible{outline:2px solid color-mix(in srgb, var(--accent) 55%, #ffffff);outline-offset:3px}
+.wrap{width:min(1120px, calc(100% - 40px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:16px;font-weight:750;letter-spacing:-.015em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.top-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.icon-btn:hover{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 26%, var(--line));text-decoration:none}
+.lang{
+  appearance:none;-webkit-appearance:none;
+  border:1px solid var(--line);
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d878c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:12px;
+  color:var(--ink);
+  border-radius:10px;
+  padding:9px 32px 9px 11px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  max-width:150px;
+}
+.lang:hover{border-color:color-mix(in srgb, var(--accent) 26%, var(--line))}
+.site-footer{margin-top:48px;border-top:1px solid var(--line);background:rgba(255,255,255,.8);padding:32px 0}
+.footer-inner{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.footer-brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:14px;font-weight:700}
+.footer-brand img{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.footer-brand .copy{display:block;color:var(--muted);font-size:12px;font-weight:500;line-height:1.4;margin-top:1px}
+.footer-links{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;font-size:13px;font-weight:600}
+.footer-links a{color:var(--muted)}
+.footer-links a:hover{color:var(--accent);text-decoration:none}
+@media (max-width:900px){
+  .topbar-inner{height:62px}
+  .wrap{width:calc(100% - 32px)}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  .lang{max-width:124px}
+  .site-footer{padding:26px 0}
+  .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+
+.policy-hero{padding:42px 0 8px}
+.policy-hero-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%, color-mix(in srgb, var(--accent) 7%, #ffffff) 58%, color-mix(in srgb, var(--accent-2) 16%, #ffffff) 100%);border:1px solid var(--line);border-radius:26px;padding:42px 46px 36px;box-shadow:var(--shadow)}
+.policy-hero-card::after{content:"";position:absolute;width:360px;height:360px;right:-110px;top:-160px;border-radius:50%;border:1px solid color-mix(in srgb, var(--accent) 22%, #ffffff);box-shadow:0 0 0 48px color-mix(in srgb, var(--accent) 5%, transparent);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid color-mix(in srgb, var(--accent) 22%, var(--line));color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.policy-hero h1{position:relative;z-index:1;margin:16px 0 0;color:var(--ink);font-size:clamp(34px,4.4vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+.policy-hero h1 .h1-sub{color:var(--accent);font-weight:780}
+.summary{position:relative;z-index:1;max-width:860px;margin:16px 0 20px;color:var(--body);font-size:15.5px;line-height:1.75}
+.summary strong{color:var(--ink);font-weight:700}
+.chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink);font-size:12.5px;font-weight:650}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+.updated{position:relative;z-index:1;display:flex;align-items:center;gap:7px;margin:18px 0 0;color:var(--muted);font-size:12.5px;font-weight:550}
+.updated svg{color:var(--accent)}
+.policy-layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start;padding:32px 0 38px}
+.toc{position:sticky;top:92px;max-height:calc(100vh - 120px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 17px;box-shadow:var(--shadow-soft)}
+.toc-title{margin:2px 0 12px;color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#p-toc{display:grid;gap:3px}
+#p-toc a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 10px;border-radius:10px;border:1px solid transparent;color:var(--muted);font-size:14px;line-height:1.45}
+#p-toc a span{color:color-mix(in srgb, var(--accent) 58%, var(--muted));font-size:11.5px;font-weight:800;letter-spacing:.04em}
+#p-toc a:hover{background:var(--tint);color:var(--ink);text-decoration:none}
+#p-toc a.active{background:var(--tint);border-color:color-mix(in srgb, var(--accent) 18%, var(--line));color:var(--ink)}
+#p-toc a.active span{color:var(--accent)}
+.policy-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 32px;box-shadow:var(--shadow-soft)}
+.policy-card + .policy-card{margin-top:15px}
+.policy-card h2{display:flex;align-items:baseline;gap:11px;margin:0 0 16px;color:var(--ink);font-size:21px;line-height:1.3;letter-spacing:-.015em;font-weight:760}
+.policy-num{flex:none;padding:4px 8px;border-radius:8px;background:var(--tint);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.policy-body{color:var(--body);font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+.policy-body p{margin:0 0 14px}
+.policy-body p:last-child{margin-bottom:0}
+.policy-body strong{color:var(--ink);font-weight:700}
+.policy-body em{color:var(--body)}
+.policy-body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.policy-body a:hover{color:color-mix(in srgb, var(--accent) 80%, var(--ink))}
+.policy-body code{display:inline;padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:#faf3f3;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+.policy-body ul{display:grid;gap:8px;margin:0 0 15px;padding:0;list-style:none}
+.policy-body ul:last-child{margin-bottom:0}
+.policy-body li{position:relative;padding-left:21px}
+.policy-body li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent-2)}
+.policy-body h3{margin:21px 0 8px;color:var(--ink);font-size:15.5px;line-height:1.4;font-weight:750}
+.policy-body h3:first-child{margin-top:0}
+.policy-body .note{margin:15px 0 0;padding:13px 15px;border-left:3px solid var(--accent);border-radius:10px;background:var(--tint);color:var(--body);font-size:13.5px;line-height:1.65}
+.table-wrap{margin:15px 0;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.policy-body table{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.policy-body th{padding:10px 13px;border-bottom:1px solid var(--line);background:#faf3f3;color:var(--ink);text-align:left;font-weight:700}
+.policy-body td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+.policy-body th:first-child,.policy-body td:first-child{min-width:150px}
+.policy-body tr:last-child td{border-bottom:none}
+.policy-body table code{white-space:nowrap}
+@media (max-width:900px){
+  .policy-hero{padding:26px 0 4px}
+  .policy-hero-card{padding:30px 24px 28px;border-radius:22px}
+  .policy-layout{grid-template-columns:1fr;gap:16px;padding:22px 0 30px}
+  .toc{position:static;max-height:none;padding:14px}
+  #p-toc{grid-template-columns:1fr 1fr}
+  .policy-card{padding:23px 20px}
+  .policy-card h2{font-size:19px}
+}
+@media (max-width:600px){
+  #p-toc{grid-template-columns:1fr}
+  .policy-card{padding:21px 17px}
+  .policy-body{font-size:14.5px}
+}
+</style>
 </head>
 <body>
-  <main>
-    <div class="card">
-      <h1>Datenschutzerklärung</h1>
-      <div class="meta">E-Rechnung Studio – Chrome-Erweiterung · Stand: Dezember 2026</div>
-
-      <div class="note">E-Rechnung Studio verarbeitet Rechnungsdaten ausschließlich lokal in deinem Browser. Rechnungs-, Kunden- und Firmendaten werden nicht an uns oder Dritte übertragen.</div>
-
-      <h2>1. Verantwortlicher</h2>
-      <p>Verantwortlich für die Erweiterung E-Rechnung Studio ist der Anbieter unter <a href="https://annmax1983.com">annmax1983.com</a>. Kontakt: über die auf der Website genannten Support-Kanäle.</p>
-
-      <h2>2. Lokale Datenverarbeitung</h2>
-      <p>Die Erweiterung speichert folgende Daten ausschließlich lokal auf deinem Gerät:</p>
-      <ul>
-        <li>Firmendaten, Bankverbindung und Einstellungen (chrome.storage.local)</li>
-        <li>Kundenstammdaten (chrome.storage.local)</li>
-        <li>Rechnungen inklusive erzeugter XML- und PDF-Dateien (IndexedDB des Browsers)</li>
-        <li>einen zufällig erzeugten Installationsbezeichner für die Lizenzbindung</li>
-      </ul>
-      <p>Diese Daten werden nicht an einen Server gesendet, nicht ausgewertet und nicht verkauft. Es werden keine Telemetrie- oder Analysedaten erhoben. Der Export von XML, PDF und Backup-Dateien erfolgt ausschließlich auf deine Aktion hin auf dein Gerät.</p>
-
-      <h2>3. Lizenzaktivierung und -prüfung</h2>
-      <p>Wenn du einen Lizenzschlüssel aktivierst oder eine bestehende Lizenz geprüft wird, sendet die Erweiterung eine Anfrage an <code>https://api.annmax1983.com/api/license</code>. Übermittelt werden:</p>
-      <ul>
-        <li>der Lizenzschlüssel</li>
-        <li>der lokale Installationsbezeichner (Gerätebindung)</li>
-        <li>die Plugin-Kennung <code>erechnung</code></li>
-        <li>technische Browserangaben (Browsername/-version, Sprache, Zeitzone, User-Agent)</li>
-      </ul>
-      <p>Die Verarbeitung dient ausschließlich der Aktivierung und Überprüfung der Lizenz. Ohne aktivierten Lizenzschlüssel findet keine Netzwerkanfrage statt. Eine Prüfung erfolgt höchstens einmal alle zwei Stunden.</p>
-
-      <h2>4. Berechtigungen</h2>
-      <ul>
-        <li><strong>storage / unlimitedStorage</strong>: lokale Speicherung der oben genannten Daten</li>
-        <li><strong>downloads</strong>: Herunterladen von XML-, PDF- und Backup-Dateien</li>
-        <li><strong>Host-Berechtigung api.annmax1983.com</strong>: ausschließlich Lizenzaktivierung und -prüfung</li>
-      </ul>
-      <p>Die Erweiterung nutzt keine Content-Scripts und greift nicht auf besuchte Webseiten, Formulare oder den Browserverlauf zu.</p>
-
-      <h2>5. Kein Remote-Code</h2>
-      <p>Alle Programmteile werden mit dem Erweiterungspaket ausgeliefert. Es wird kein Code von entfernten Servern nachgeladen oder ausgeführt.</p>
-
-      <h2>6. Speicherdauer und Löschung</h2>
-      <p>Lokale Daten bleiben gespeichert, bis du sie löschst. Du kannst die Erweiterung deinstallieren oder die Browserdaten der Erweiterung entfernen; damit werden alle lokalen Daten gelöscht. Exportiere vorher ein Backup, wenn du die Rechnungen weiter benötigst. Für die Lizenzprüfung übermittelte Daten werden nur so lange gespeichert, wie es für die Lizenzverwaltung erforderlich ist.</p>
-
-      <h2>7. Rechtsgrundlage</h2>
-      <p>Die Verarbeitung der Lizenzdaten erfolgt zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Die lokale Verarbeitung von Rechnungsdaten findet statt, um die von dir gewünschte Funktion bereitzustellen.</p>
-
-      <h2>8. Deine Rechte</h2>
-      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><img src="icons/icon128.png" alt="" width="32" height="32"><span>E-Rechnung Studio</span></a>
+    <div class="top-actions">
+      <select class="lang" id="p-lang" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select>
+      <a class="icon-btn" href="index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/></svg></a>
     </div>
-    <footer>E-Rechnung Studio · <a href="https://annmax1983.com/extensions/erechnung">annmax1983.com</a></footer>
-  </main>
+  </div>
+</header>
+<main>
+  <section class="policy-hero">
+    <div class="wrap">
+      <div class="policy-hero-card">
+        <span class="eyebrow" id="p-eyebrow">Privacy Policy</span>
+        <h1><span id="p-h1">E-Rechnung Studio</span> <span class="h1-sub" id="p-h1-sub">Privacy Policy</span></h1>
+        <p class="summary" id="p-summary">E-Rechnung Studio does not collect, store or transmit your invoices, customers or company details. Invoices, XRechnung XML and PDF files are generated and stored inside your browser. The only network request the extension makes is the optional Pro licence check described in Section 4.</p>
+        <div class="chips" id="p-chips"><span class="chip">Invoices stay in your browser</span><span class="chip">No analytics</span><span class="chip">No account</span><span class="chip">Licence optional</span></div>
+        <p class="updated"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="p-updated">Last updated: December 2026</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap policy-layout">
+    <aside class="toc">
+      <p class="toc-title" id="p-toc-title">On this page</p>
+      <nav id="p-toc" aria-label="On this page"><a href="#section-1"><span>01</span>Data Collection</a>
+<a href="#section-2"><span>02</span>How E-Rechnung Studio Works</a>
+<a href="#section-3"><span>03</span>Permissions Explained</a>
+<a href="#section-4"><span>04</span>Third-Party Services &amp; Licence Verification</a>
+<a href="#section-5"><span>05</span>Data Sharing</a>
+<a href="#section-6"><span>06</span>Data Retention &amp; Deletion</a>
+<a href="#section-7"><span>07</span>Legal Note on Invoices &amp; Tax</a>
+<a href="#section-8"><span>08</span>Changes to This Policy</a>
+<a href="#section-9"><span>09</span>Contact</a></nav>
+    </aside>
+    <div id="p-sections"><article class="policy-card" id="section-1"><h2><span class="policy-num">01</span>Data Collection</h2><div class="policy-body"><p>The extension itself does not collect browsing history, page content or usage analytics. There are no cookies, no tracking pixels and no telemetry of any kind. Company details, customers, invoices and the XML/PDF files are stored only in this browser’s local extension storage and IndexedDB. Files you export are written to the folder you choose.</p></div></article><article class="policy-card" id="section-2"><h2><span class="policy-num">02</span>How E-Rechnung Studio Works</h2><div class="policy-body"><p>Everything happens inside your browser:</p><ul><li>Input — you enter company details, customers and line items in the workspace; nothing leaves the page.</li><li>Calculation — prices, VAT and rounding are calculated on your device, with amounts kept in whole cents.</li><li>Documents — the XRechnung 3.0 (UBL 2.1) XML and the A4 PDF, including the GiroCode, are generated locally; the PDF is rendered with the bundled pdf-lib.</li><li>Export — XML, PDF, reminder PDF, CSV, the yearly ZIP archive and the JSON backup are written to your Downloads folder only when you ask.</li></ul><div class="note">No invoice, customer record, amount or PDF is ever sent to a server — not even for backup.</div></div></article><article class="policy-card" id="section-3"><h2><span class="policy-num">03</span>Permissions Explained</h2><div class="policy-body"><div class="table-wrap"><table><thead><tr><th>Permission</th><th>What it is used for</th></tr></thead><tbody><tr><td><code>storage</code></td><td>Company details, customer records, counters, settings and licence state on this device</td></tr><tr><td><code>unlimitedStorage</code></td><td>Larger local invoice records and the company logo</td></tr><tr><td><code>downloads</code></td><td>Save XRechnung XML, PDF, reminder, CSV, ZIP archive and JSON backup files to your Downloads folder</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>Licence activation and checks only — never invoice data</td></tr></tbody></table></div><div class="note">There is no content script, no &lt;all_urls&gt; access, no tabs or scripting permission. The extension cannot read the pages you visit or your browsing history. No remote code: all scripts and pdf-lib are bundled in the package.</div></div></article><article class="policy-card" id="section-4"><h2><span class="policy-num">04</span>Third-Party Services &amp; Licence Verification</h2><div class="policy-body"><p>Free features make no network request at all. With a Pro licence, the extension contacts our licence server (api.annmax1983.com) only to activate the key, to re-verify it at most once every two hours while the extension is in use, and to release it. Those requests carry the licence key, a random installation identifier, the plugin id (<code>erechnung</code>) and basic browser metadata (browser name and version, interface language, time zone, user agent) — never an invoice, customer record, amount or PDF. Our licence server records the IP address of these requests solely for rate limiting and abuse prevention.</p><p>If the server is unreachable, an unexpired cached licence keeps working offline. Expired or revoked licences fall back to the free plan.</p></div></article><article class="policy-card" id="section-5"><h2><span class="policy-num">05</span>Data Sharing</h2><div class="policy-body"><p>We do not sell or share your data with third parties. The licence server processes the request metadata described in Section 4 only to validate and release licences. Invoice data stays on your device and is shared only when you export it yourself.</p></div></article><article class="policy-card" id="section-6"><h2><span class="policy-num">06</span>Data Retention &amp; Deletion</h2><div class="policy-body"><p>Company details, customers, invoices, files and settings live in this browser’s local extension storage and IndexedDB. Delete a draft from the list, clear the extension’s data in your browser settings, or remove the extension, and the data is gone with it — there is no copy anywhere else. Export a JSON backup or the yearly ZIP archive first if you need to keep your invoices. Statutory retention duties for invoices remain your responsibility.</p></div></article><article class="policy-card" id="section-7"><h2><span class="policy-num">07</span>Legal Note on Invoices &amp; Tax</h2><div class="policy-body"><p>E-Rechnung Studio helps you write invoices, checks required fields, dates, numbering, the IBAN checksum and the German VAT ID check digit, and calculates totals. It does not replace tax or legal advice. Confirm edge cases with your tax adviser and archive your XRechnung XML files as required by law.</p></div></article><article class="policy-card" id="section-8"><h2><span class="policy-num">08</span>Changes to This Policy</h2><div class="policy-body"><p>If this policy changes, the new version is published on this page with an updated date. Material changes are noted in the extension’s release notes.</p></div></article><article class="policy-card" id="section-9"><h2><span class="policy-num">09</span>Contact</h2><div class="policy-body"><p>Questions about this policy? Write to <a href="mailto:support@annmax1983.com">support@annmax1983.com</a> or use the support channels on <a href="https://annmax1983.com" target="_blank" rel="noopener">annmax1983.com</a>.</p></div></article></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="icons/icon128.png" alt="" width="30" height="30">
+      <div>E-Rechnung Studio<span class="copy">© 2026 E-Rechnung Studio</span></div>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html" id="p-footer-home">Home</a>
+      <a href="privacy-policy.html" id="p-footer-privacy">Privacy Policy</a>
+      <a href="https://annmax1983.com/extensions/erechnung" target="_blank" rel="noopener" id="p-footer-site">Website</a>
+      <a href="mailto:support@annmax1983.com" id="p-footer-email">Email</a>
+    </nav>
+  </div>
+</footer>
+<script>
+const MODEL = {"langs":{"en":{"summary":"E-Rechnung Studio does not collect, store or transmit your invoices, customers or company details. Invoices, XRechnung XML and PDF files are generated and stored inside your browser. The only network request the extension makes is the optional Pro licence check described in Section 4.","sections":[{"t":"Data Collection","html":"<p>The extension itself does not collect browsing history, page content or usage analytics. There are no cookies, no tracking pixels and no telemetry of any kind. Company details, customers, invoices and the XML/PDF files are stored only in this browser’s local extension storage and IndexedDB. Files you export are written to the folder you choose.</p>"},{"t":"How E-Rechnung Studio Works","html":"<p>Everything happens inside your browser:</p><ul><li>Input — you enter company details, customers and line items in the workspace; nothing leaves the page.</li><li>Calculation — prices, VAT and rounding are calculated on your device, with amounts kept in whole cents.</li><li>Documents — the XRechnung 3.0 (UBL 2.1) XML and the A4 PDF, including the GiroCode, are generated locally; the PDF is rendered with the bundled pdf-lib.</li><li>Export — XML, PDF, reminder PDF, CSV, the yearly ZIP archive and the JSON backup are written to your Downloads folder only when you ask.</li></ul><div class=\"note\">No invoice, customer record, amount or PDF is ever sent to a server — not even for backup.</div>"},{"t":"Permissions Explained","html":"<div class=\"table-wrap\"><table><thead><tr><th>Permission</th><th>What it is used for</th></tr></thead><tbody><tr><td><code>storage</code></td><td>Company details, customer records, counters, settings and licence state on this device</td></tr><tr><td><code>unlimitedStorage</code></td><td>Larger local invoice records and the company logo</td></tr><tr><td><code>downloads</code></td><td>Save XRechnung XML, PDF, reminder, CSV, ZIP archive and JSON backup files to your Downloads folder</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>Licence activation and checks only — never invoice data</td></tr></tbody></table></div><div class=\"note\">There is no content script, no &lt;all_urls&gt; access, no tabs or scripting permission. The extension cannot read the pages you visit or your browsing history. No remote code: all scripts and pdf-lib are bundled in the package.</div>"},{"t":"Third-Party Services & Licence Verification","html":"<p>Free features make no network request at all. With a Pro licence, the extension contacts our licence server (api.annmax1983.com) only to activate the key, to re-verify it at most once every two hours while the extension is in use, and to release it. Those requests carry the licence key, a random installation identifier, the plugin id (<code>erechnung</code>) and basic browser metadata (browser name and version, interface language, time zone, user agent) — never an invoice, customer record, amount or PDF. Our licence server records the IP address of these requests solely for rate limiting and abuse prevention.</p><p>If the server is unreachable, an unexpired cached licence keeps working offline. Expired or revoked licences fall back to the free plan.</p>"},{"t":"Data Sharing","html":"<p>We do not sell or share your data with third parties. The licence server processes the request metadata described in Section 4 only to validate and release licences. Invoice data stays on your device and is shared only when you export it yourself.</p>"},{"t":"Data Retention & Deletion","html":"<p>Company details, customers, invoices, files and settings live in this browser’s local extension storage and IndexedDB. Delete a draft from the list, clear the extension’s data in your browser settings, or remove the extension, and the data is gone with it — there is no copy anywhere else. Export a JSON backup or the yearly ZIP archive first if you need to keep your invoices. Statutory retention duties for invoices remain your responsibility.</p>"},{"t":"Legal Note on Invoices & Tax","html":"<p>E-Rechnung Studio helps you write invoices, checks required fields, dates, numbering, the IBAN checksum and the German VAT ID check digit, and calculates totals. It does not replace tax or legal advice. Confirm edge cases with your tax adviser and archive your XRechnung XML files as required by law.</p>"},{"t":"Changes to This Policy","html":"<p>If this policy changes, the new version is published on this page with an updated date. Material changes are noted in the extension’s release notes.</p>"},{"t":"Contact","html":"<p>Questions about this policy? Write to <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a> or use the support channels on <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a>.</p>"}]},"zh":{"summary":"E-Rechnung Studio 不会收集、存储或传输你的发票、客户或公司信息。发票、XRechnung XML 和 PDF 文件都在浏览器内生成和保存。该扩展唯一的网络请求是第 4 节所述的可选 Pro 授权校验。","sections":[{"t":"数据收集","html":"<p>扩展本身不收集浏览历史、页面内容或使用统计。没有 Cookie、追踪像素或任何形式的遥测。公司信息、客户、发票以及 XML/PDF 文件只保存在本浏览器的扩展本地存储和 IndexedDB 中。你导出的文件写入你选择的文件夹。</p>"},{"t":"E-Rechnung Studio 如何工作","html":"<p>所有处理都在你的浏览器内完成：</p><ul><li>输入 —— 你在工作区填写公司信息、客户和明细行，不会离开页面。</li><li>计算 —— 价格、税额和舍入都在本机计算，金额以整数分为单位。</li><li>文档 —— XRechnung 3.0（UBL 2.1）XML 与 A4 PDF（含 GiroCode）在本地生成；PDF 由随扩展打包的 pdf-lib 渲染。</li><li>导出 —— XML、PDF、催款 PDF、CSV、年度 ZIP 归档和 JSON 备份只在你点击时写入下载文件夹。</li></ul><div class=\"note\">任何发票、客户记录、金额或 PDF 都不会发送到服务器，备份也不例外。</div>"},{"t":"权限说明","html":"<div class=\"table-wrap\"><table><thead><tr><th>权限</th><th>用途</th></tr></thead><tbody><tr><td><code>storage</code></td><td>在本机保存公司信息、客户记录、编号计数器、设置和授权状态</td></tr><tr><td><code>unlimitedStorage</code></td><td>存放更大的本地发票记录和公司 Logo</td></tr><tr><td><code>downloads</code></td><td>把 XRechnung XML、PDF、催款单、CSV、ZIP 归档和 JSON 备份保存到下载文件夹</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>仅用于授权激活与校验，绝不传输发票数据</td></tr></tbody></table></div><div class=\"note\">不含内容脚本，没有 &lt;all_urls&gt; 访问权限，也没有 tabs 或 scripting 权限。扩展无法读取你访问的网页或浏览历史。没有远程代码：所有脚本和 pdf-lib 都随扩展包提供。</div>"},{"t":"第三方服务与授权校验","html":"<p>免费功能不发起任何网络请求。使用 Pro 授权时，扩展仅会联系授权服务器（api.annmax1983.com）激活授权码、在使用期间最多每两小时重新校验一次，以及解绑授权。这些请求包含授权码、随机安装标识符、插件标识（<code>erechnung</code>）和基本浏览器信息（浏览器名称与版本、界面语言、时区、User-Agent），绝不包含发票、客户记录、金额或 PDF。授权服务器仅为限流和防止滥用而记录这些请求的 IP 地址。</p><p>如果服务器无法连接，未过期的缓存授权可离线继续使用；过期或被吊销的授权会回退到免费版。</p>"},{"t":"数据共享","html":"<p>我们不会向第三方出售或共享你的数据。授权服务器仅使用第 4 节描述的请求元数据来校验和释放授权。发票数据留在你的设备上，只有你自己导出时才会离开。</p>"},{"t":"数据保留与删除","html":"<p>公司信息、客户、发票、文件和设置保存在本浏览器的扩展本地存储和 IndexedDB 中。在列表中删除草稿、在浏览器设置中清除扩展数据或卸载扩展，数据会随之删除，不会保留任何副本。如需保留发票，请先导出 JSON 备份或年度 ZIP 归档。发票的法定保存义务仍由你负责。</p>"},{"t":"发票与税务的法律说明","html":"<p>E-Rechnung Studio 帮助你编写发票，校验必填项、日期、编号、IBAN 校验位和德国增值税号校验位，并计算合计。它不能替代税务或法律意见。请与税务顾问确认特殊情形，并按法律规定归档 XRechnung XML 文件。</p>"},{"t":"政策变更","html":"<p>如本政策发生变更，新版本会发布在本页面并更新日期。重大变更会在扩展的更新说明中注明。</p>"},{"t":"联系方式","html":"<p>对本政策有疑问？请写信至 <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a>，或使用 <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a> 上的支持渠道。</p>"}]},"ja":{"summary":"E-Rechnung Studio は、請求書、顧客、会社情報を収集・保存・送信しません。請求書、XRechnung XML、PDF ファイルはブラウザ内で生成・保存されます。拡張機能が行うネットワーク要求は、第 4 項に記載する任意の Pro ライセンス確認のみです。","sections":[{"t":"データ収集","html":"<p>拡張機能自体は、閲覧履歴、ページ内容、利用統計を収集しません。Cookie、トラッキングピクセル、テレメトリは一切ありません。会社情報、顧客、請求書、XML/PDF ファイルは、このブラウザの拡張機能ローカルストレージと IndexedDB にのみ保存されます。エクスポートしたファイルはあなたが選んだフォルダに書き込まれます。</p>"},{"t":"E-Rechnung Studio の仕組み","html":"<p>すべての処理はブラウザ内で行われます：</p><ul><li>入力 — ワークスペースで会社情報、顧客、明細行を入力します。ページ外には出ません。</li><li>計算 — 価格、税額、端数処理は端末内で計算され、金額は整数のセントで保持されます。</li><li>書類 — XRechnung 3.0（UBL 2.1）XML と A4 PDF（GiroCode 含む）をローカルで生成します。PDF は同梱の pdf-lib で描画されます。</li><li>エクスポート — XML、PDF、催促 PDF、CSV、年次 ZIP、JSON バックアップは、操作したときにのみダウンロードフォルダに書き込まれます。</li></ul><div class=\"note\">請求書、顧客情報、金額、PDF がサーバーに送信されることはありません。バックアップでも同様です。</div>"},{"t":"権限の説明","html":"<div class=\"table-wrap\"><table><thead><tr><th>権限</th><th>用途</th></tr></thead><tbody><tr><td><code>storage</code></td><td>会社情報、顧客情報、番号カウンター、設定、ライセンス状態を端末内に保存</td></tr><tr><td><code>unlimitedStorage</code></td><td>より大きなローカル請求書データと会社ロゴの保存</td></tr><tr><td><code>downloads</code></td><td>XRechnung XML、PDF、催促 PDF、CSV、ZIP、JSON バックアップをダウンロードフォルダに保存</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>ライセンスの有効化と確認のみ — 請求書データは送信しません</td></tr></tbody></table></div><div class=\"note\">コンテンツスクリプトなし、&lt;all_urls&gt; 権限なし、tabs や scripting 権限もありません。閲覧中のページや履歴を読むことはできません。リモートコードもなく、すべてのスクリプトと pdf-lib はパッケージに同梱されています。</div>"},{"t":"第三者サービスとライセンス確認","html":"<p>無料機能はネットワーク要求を一切行いません。Pro ライセンスがある場合、拡張機能はライセンスサーバー（api.annmax1983.com）に、キーの有効化、使用中は最大 2 時間に 1 回の再確認、および解除のためだけに接続します。送信内容はライセンスキー、ランダムなインストール識別子、プラグイン ID（<code>erechnung</code>）、基本ブラウザ情報（ブラウザ名とバージョン、表示言語、タイムゾーン、User-Agent）で、請求書、顧客情報、金額、PDF は含まれません。ライセンスサーバーはレート制限と不正防止のためだけにリクエストの IP アドレスを記録します。</p><p>サーバーに接続できない場合、有効期限内のキャッシュ済みライセンスでオフライン動作を続けます。期限切れまたは失効したライセンスは無料プランに戻ります。</p>"},{"t":"データ共有","html":"<p>当社はあなたのデータを第三者に販売・共有しません。ライセンスサーバーは第 4 項のメタデータをライセンスの検証と解除のためだけに処理します。請求書データは端末内に留まり、あなたがエクスポートしたときだけ共有されます。</p>"},{"t":"データの保管と削除","html":"<p>会社情報、顧客、請求書、ファイル、設定はこのブラウザの拡張機能ローカルストレージと IndexedDB にあります。一覧から下書きを削除する、ブラウザ設定で拡張機能のデータを消去する、または拡張機能を削除すると、データも消え、別の場所にコピーは残りません。請求書を残す場合は先に JSON バックアップまたは年次 ZIP をエクスポートしてください。請求書の法定保存義務は引き続きあなたの責任です。</p>"},{"t":"請求書と税務に関する注意","html":"<p>E-Rechnung Studio は請求書の作成を支援し、必須項目、日付、番号、IBAN チェックサム、ドイツ VAT ID のチェックディジットを確認して合計を計算しますが、税務・法務の助言の代わりにはなりません。判断に迷う場合は税理士に確認し、XRechnung XML ファイルを法令に従って保管してください。</p>"},{"t":"ポリシーの変更","html":"<p>本ポリシーを変更する場合、新しい版を更新日付とともにこのページに掲載します。重要な変更は拡張機能のリリースノートに記載します。</p>"},{"t":"お問い合わせ","html":"<p>本ポリシーについてのご質問は <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a> まで、または <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a> のサポート窓口をご利用ください。</p>"}]},"de":{"summary":"E-Rechnung Studio erhebt, speichert oder überträgt deine Rechnungen, Kunden oder Firmendaten nicht. Rechnungen, XRechnung-XML und PDF-Dateien werden in deinem Browser erzeugt und gespeichert. Die einzige Netzwerkanfrage der Erweiterung ist die optionale Pro-Lizenzprüfung aus Abschnitt 4.","sections":[{"t":"Datenerhebung","html":"<p>Die Erweiterung selbst erhebt keinen Browserverlauf, keine Seiteninhalte und keine Nutzungsstatistiken. Es gibt keine Cookies, keine Tracking-Pixel und keine Telemetrie. Firmendaten, Kunden, Rechnungen sowie XML-/PDF-Dateien werden ausschließlich im lokalen Erweiterungsspeicher dieses Browsers und in IndexedDB gespeichert. Exportierte Dateien werden in den von dir gewählten Ordner geschrieben.</p>"},{"t":"So funktioniert E-Rechnung Studio","html":"<p>Alles geschieht in deinem Browser:</p><ul><li>Eingabe — du erfasst Firmendaten, Kunden und Positionen im Arbeitsbereich; nichts verlässt die Seite.</li><li>Berechnung — Preise, Steuer und Rundung werden auf deinem Gerät berechnet, Beträge in ganzen Cent gehalten.</li><li>Dokumente — die XRechnung 3.0 (UBL 2.1) als XML und das A4-PDF inklusive GiroCode entstehen lokal; das PDF wird mit dem mitgelieferten pdf-lib gerendert.</li><li>Export — XML, PDF, Erinnerungs-PDF, CSV, das Jahresarchiv-ZIP und das JSON-Backup werden nur auf deine Aktion hin in deinen Download-Ordner geschrieben.</li></ul><div class=\"note\">Keine Rechnung, kein Kundenrecord, kein Betrag und kein PDF wird an einen Server gesendet — auch nicht für ein Backup.</div>"},{"t":"Berechtigungen im Detail","html":"<div class=\"table-wrap\"><table><thead><tr><th>Berechtigung</th><th>Wofür sie gebraucht wird</th></tr></thead><tbody><tr><td><code>storage</code></td><td>Firmendaten, Kunden, Nummernzähler, Einstellungen und Lizenzstatus auf diesem Gerät</td></tr><tr><td><code>unlimitedStorage</code></td><td>Größere lokale Rechnungsbestände und das Firmenlogo</td></tr><tr><td><code>downloads</code></td><td>XRechnung-XML, PDF, Erinnerung, CSV, ZIP-Archiv und JSON-Backup in den Download-Ordner speichern</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>Ausschließlich Lizenzaktivierung und -prüfung — nie Rechnungsdaten</td></tr></tbody></table></div><div class=\"note\">Es gibt kein Content-Script, keinen &lt;all_urls&gt;-Zugriff und keine tabs- oder scripting-Berechtigung. Die Erweiterung kann weder besuchte Seiten noch deinen Browserverlauf lesen. Kein Remote-Code: alle Skripte und pdf-lib sind im Paket enthalten.</div>"},{"t":"Drittanbieterdienste & Lizenzprüfung","html":"<p>Die kostenlosen Funktionen lösen keine Netzwerkanfrage aus. Mit einer Pro-Lizenz kontaktiert die Erweiterung unseren Lizenzserver (api.annmax1983.com) ausschließlich, um den Schlüssel zu aktivieren, ihn während der Nutzung höchstens alle zwei Stunden erneut zu prüfen und ihn freizugeben. Diese Anfragen enthalten den Lizenzschlüssel, eine zufällige Installationskennung, die Plugin-Kennung (<code>erechnung</code>) und technische Browserangaben (Browsername und -version, Oberflächensprache, Zeitzone, User-Agent) — niemals eine Rechnung, einen Kunden, einen Betrag oder ein PDF. Unser Lizenzserver speichert die IP-Adresse dieser Anfragen nur zur Ratenbegrenzung und Missbrauchsabwehr.</p><p>Ist der Server nicht erreichbar, arbeitet eine nicht abgelaufene gecachte Lizenz offline weiter. Abgelaufene oder widerrufene Lizenzen fallen auf den Free-Tarif zurück.</p>"},{"t":"Weitergabe von Daten","html":"<p>Wir verkaufen oder teilen deine Daten nicht mit Dritten. Der Lizenzserver verarbeitet die in Abschnitt 4 beschriebenen Metadaten nur zur Prüfung und Freigabe von Lizenzen. Rechnungsdaten bleiben auf deinem Gerät und werden nur weitergegeben, wenn du sie selbst exportierst.</p>"},{"t":"Speicherdauer & Löschung","html":"<p>Firmendaten, Kunden, Rechnungen, Dateien und Einstellungen liegen im lokalen Erweiterungsspeicher dieses Browsers und in IndexedDB. Löschst du einen Entwurf in der Liste, leerst du die Erweiterungsdaten in den Browsereinstellungen oder deinstallierst du die Erweiterung, sind die Daten mit weg — es gibt keine Kopie an anderer Stelle. Exportiere vorher ein JSON-Backup oder das Jahresarchiv-ZIP, wenn du deine Rechnungen behalten möchtest. Die gesetzlichen Aufbewahrungspflichten für Rechnungen bleiben deine Verantwortung.</p>"},{"t":"Rechtlicher Hinweis zu Rechnungen & Steuern","html":"<p>E-Rechnung Studio hilft beim Schreiben von Rechnungen, prüft Pflichtfelder, Datumslogik, Nummern, IBAN-Prüfsumme und die Prüfziffer der deutschen USt-IdNr. und berechnet Summen. Es ersetzt keine Steuer- oder Rechtsberatung. Kläre Sonderfälle mit deinem Steuerberater und archiviere deine XRechnung-XML-Dateien wie gesetzlich vorgeschrieben.</p>"},{"t":"Änderungen dieser Erklärung","html":"<p>Wenn sich diese Erklärung ändert, wird die neue Fassung mit aktualisiertem Datum auf dieser Seite veröffentlicht. Wesentliche Änderungen werden in den Versionshinweisen der Erweiterung genannt.</p>"},{"t":"Kontakt","html":"<p>Fragen zu dieser Erklärung? Schreib an <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a> oder nutze die Support-Kanäle auf <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a>.</p>"}]},"es":{"summary":"E-Rechnung Studio no recopila, almacena ni transmite tus facturas, clientes ni datos de empresa. Las facturas, el XML XRechnung y los archivos PDF se generan y guardan dentro de tu navegador. La única petición de red que hace la extensión es la comprobación opcional de licencia Pro descrita en la sección 4.","sections":[{"t":"Recopilación de datos","html":"<p>La extensión en sí no recopila historial de navegación, contenido de páginas ni estadísticas de uso. No hay cookies, píxeles de seguimiento ni telemetría de ningún tipo. Los datos de empresa, clientes, facturas y archivos XML/PDF se guardan solo en el almacenamiento local de la extensión de este navegador y en IndexedDB. Los archivos que exportas se escriben en la carpeta que elijas.</p>"},{"t":"Cómo funciona E-Rechnung Studio","html":"<p>Todo ocurre dentro de tu navegador:</p><ul><li>Entrada — introduces datos de empresa, clientes y líneas en el espacio de trabajo; nada sale de la página.</li><li>Cálculo — precios, IVA y redondeo se calculan en tu dispositivo, con importes en céntimos enteros.</li><li>Documentos — el XML XRechnung 3.0 (UBL 2.1) y el PDF A4, incluido el GiroCode, se generan en local; el PDF se dibuja con pdf-lib incluido.</li><li>Exportación — XML, PDF, PDF de recordatorio, CSV, el ZIP de archivo anual y la copia JSON solo se escriben en tu carpeta de descargas cuando lo pides.</li></ul><div class=\"note\">Ninguna factura, cliente, importe o PDF se envía nunca a un servidor, ni siquiera como copia de seguridad.</div>"},{"t":"Permisos explicados","html":"<div class=\"table-wrap\"><table><thead><tr><th>Permiso</th><th>Para qué se usa</th></tr></thead><tbody><tr><td><code>storage</code></td><td>Datos de empresa, clientes, contadores, ajustes y estado de licencia en este dispositivo</td></tr><tr><td><code>unlimitedStorage</code></td><td>Registros de facturas locales más grandes y el logotipo de empresa</td></tr><tr><td><code>downloads</code></td><td>Guardar XML XRechnung, PDF, recordatorio, CSV, archivo ZIP y copia JSON en tu carpeta de descargas</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>Solo activación y comprobación de licencia — nunca datos de facturas</td></tr></tbody></table></div><div class=\"note\">No hay content script, ni acceso &lt;all_urls&gt;, ni permisos de tabs o scripting. La extensión no puede leer las páginas que visitas ni tu historial. Sin código remoto: todos los scripts y pdf-lib van incluidos en el paquete.</div>"},{"t":"Servicios de terceros y verificación de licencia","html":"<p>Las funciones gratuitas no hacen ninguna petición de red. Con una licencia Pro, la extensión contacta con nuestro servidor de licencias (api.annmax1983.com) solo para activar la clave, volver a verificarla como máximo cada dos horas mientras se usa y liberarla. Esas peticiones llevan la clave de licencia, un identificador aleatorio de instalación, el id del plugin (<code>erechnung</code>) y metadatos básicos del navegador (nombre y versión, idioma de interfaz, zona horaria, user agent) — nunca una factura, un cliente, un importe o un PDF. Nuestro servidor de licencias registra la dirección IP de esas peticiones solo para limitar el tráfico y prevenir abusos.</p><p>Si el servidor no responde, una licencia en caché no caducada sigue funcionando sin conexión. Las licencias caducadas o revocadas vuelven al plan gratuito.</p>"},{"t":"Cesión de datos","html":"<p>No vendemos ni compartimos tus datos con terceros. El servidor de licencias procesa los metadatos descritos en la sección 4 solo para validar y liberar licencias. Los datos de facturación permanecen en tu dispositivo y solo se comparten cuando los exportas tú.</p>"},{"t":"Conservación y eliminación de datos","html":"<p>Los datos de empresa, clientes, facturas, archivos y ajustes viven en el almacenamiento local de la extensión de este navegador y en IndexedDB. Si borras un borrador de la lista, limpias los datos de la extensión en los ajustes del navegador o desinstalas la extensión, los datos desaparecen con ella: no hay copia en ningún otro sitio. Exporta antes una copia JSON o el ZIP de archivo anual si necesitas conservar tus facturas. Las obligaciones legales de conservación de facturas siguen siendo tu responsabilidad.</p>"},{"t":"Nota legal sobre facturas e impuestos","html":"<p>E-Rechnung Studio ayuda a redactar facturas, comprueba campos obligatorios, fechas, numeración, la suma de control IBAN y el dígito de control del NIF-IVA alemán, y calcula totales. No sustituye el asesoramiento fiscal o jurídico. Consulta los casos límite con tu asesor fiscal y archiva tus archivos XML XRechnung según exija la ley.</p>"},{"t":"Cambios en esta política","html":"<p>Si esta política cambia, la nueva versión se publica en esta página con la fecha actualizada. Los cambios importantes se indican en las notas de versión de la extensión.</p>"},{"t":"Contacto","html":"<p>¿Preguntas sobre esta política? Escribe a <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a> o usa los canales de soporte de <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a>.</p>"}]},"fr":{"summary":"E-Rechnung Studio ne collecte, ne stocke ni ne transmet vos factures, vos clients ou les données de votre entreprise. Les factures, le XML XRechnung et les PDF sont générés et stockés dans votre navigateur. La seule requête réseau de l’extension est la vérification facultative de licence Pro décrite à la section 4.","sections":[{"t":"Collecte des données","html":"<p>L’extension elle-même ne collecte ni historique de navigation, ni contenu de page, ni statistiques d’utilisation. Il n’y a ni cookies, ni pixels de suivi, ni télémétrie. Les données d’entreprise, clients, factures et fichiers XML/PDF sont stockés uniquement dans le stockage local de l’extension de ce navigateur et dans IndexedDB. Les fichiers exportés sont écrits dans le dossier que vous choisissez.</p>"},{"t":"Comment fonctionne E-Rechnung Studio","html":"<p>Tout se passe dans votre navigateur :</p><ul><li>Saisie — vous renseignez les données d’entreprise, les clients et les lignes dans l’espace de travail ; rien ne quitte la page.</li><li>Calcul — prix, TVA et arrondis sont calculés sur votre appareil, les montants restant en centimes entiers.</li><li>Documents — le XML XRechnung 3.0 (UBL 2.1) et le PDF A4, GiroCode compris, sont générés localement ; le PDF est rendu avec pdf-lib fourni.</li><li>Export — XML, PDF, PDF de rappel, CSV, archive ZIP annuelle et sauvegarde JSON ne sont écrits dans vos Téléchargements que lorsque vous le demandez.</li></ul><div class=\"note\">Aucune facture, fiche client, somme ou PDF n’est jamais envoyé à un serveur, pas même pour une sauvegarde.</div>"},{"t":"Autorisations expliquées","html":"<div class=\"table-wrap\"><table><thead><tr><th>Autorisation</th><th>À quoi elle sert</th></tr></thead><tbody><tr><td><code>storage</code></td><td>Données d’entreprise, clients, compteurs, réglages et état de licence sur cet appareil</td></tr><tr><td><code>unlimitedStorage</code></td><td>Données de factures locales plus volumineuses et logo d’entreprise</td></tr><tr><td><code>downloads</code></td><td>Enregistrer XML XRechnung, PDF, rappel, CSV, archive ZIP et sauvegarde JSON dans vos Téléchargements</td></tr><tr><td><code>https://api.annmax1983.com/*</code></td><td>Activation et vérification de licence uniquement — jamais de données de facture</td></tr></tbody></table></div><div class=\"note\">Pas de content script, pas d’accès &lt;all_urls&gt;, pas d’autorisation tabs ni scripting. L’extension ne peut ni lire les pages que vous consultez ni votre historique. Aucun code distant : tous les scripts et pdf-lib sont inclus dans le paquet.</div>"},{"t":"Services tiers et vérification de licence","html":"<p>Les fonctions gratuites ne font aucune requête réseau. Avec une licence Pro, l’extension contacte notre serveur de licences (api.annmax1983.com) uniquement pour activer la clé, la revérifier au plus toutes les deux heures pendant l’utilisation et la libérer. Ces requêtes contiennent la clé de licence, un identifiant d’installation aléatoire, l’id du plugin (<code>erechnung</code>) et des métadonnées de navigateur de base (nom et version, langue d’interface, fuseau horaire, user agent) — jamais une facture, un client, un montant ou un PDF. Notre serveur de licences enregistre l’adresse IP de ces requêtes uniquement pour limiter le débit et prévenir les abus.</p><p>Si le serveur est injoignable, une licence en cache non expirée continue de fonctionner hors ligne. Les licences expirées ou révoquées reviennent à l’offre gratuite.</p>"},{"t":"Partage des données","html":"<p>Nous ne vendons ni ne partageons vos données avec des tiers. Le serveur de licences traite les métadonnées décrites à la section 4 uniquement pour valider et libérer les licences. Les données de facturation restent sur votre appareil et ne sont partagées que lorsque vous les exportez vous-même.</p>"},{"t":"Conservation et suppression","html":"<p>Les données d’entreprise, clients, factures, fichiers et réglages résident dans le stockage local de l’extension de ce navigateur et dans IndexedDB. Si vous supprimez un brouillon dans la liste, effacez les données de l’extension dans les réglages du navigateur ou désinstallez l’extension, les données disparaissent avec elle — aucune copie n’existe ailleurs. Exportez d’abord une sauvegarde JSON ou l’archive ZIP annuelle si vous voulez garder vos factures. Les obligations légales de conservation des factures restent à votre charge.</p>"},{"t":"Mention légale sur les factures et les impôts","html":"<p>E-Rechnung Studio aide à rédiger des factures, contrôle les champs obligatoires, les dates, la numérotation, la clé IBAN et le chiffre de contrôle du numéro de TVA allemand, et calcule les totaux. Il ne remplace pas un conseil fiscal ou juridique. Validez les cas limites avec votre conseiller fiscal et archivez vos fichiers XML XRechnung conformément à la loi.</p>"},{"t":"Modifications de cette politique","html":"<p>En cas de modification, la nouvelle version est publiée sur cette page avec une date mise à jour. Les changements importants sont indiqués dans les notes de version de l’extension.</p>"},{"t":"Contact","html":"<p>Des questions sur cette politique ? Écrivez à <a href=\"mailto:support@annmax1983.com\">support@annmax1983.com</a> ou utilisez les canaux de support sur <a href=\"https://annmax1983.com\" target=\"_blank\" rel=\"noopener\">annmax1983.com</a>.</p>"}]}}};
+const UI_ALL = {"en":{"privacyTitle":"Privacy Policy","home":"Home","onThisPage":"On this page","lastUpdated":"Last updated: December 2026","chips":["Invoices stay in your browser","No analytics","No account","Licence optional"],"footerHome":"Home","footerSite":"Website","footerEmail":"Email"},"zh":{"privacyTitle":"隐私政策","home":"首页","onThisPage":"本页目录","lastUpdated":"最后更新：2026 年 12 月","chips":["发票留在浏览器","无统计追踪","无需账号","授权可选"],"footerHome":"首页","footerSite":"官网","footerEmail":"邮件"},"ja":{"privacyTitle":"プライバシーポリシー","home":"ホーム","onThisPage":"目次","lastUpdated":"最終更新：2026 年 12 月","chips":["請求書はブラウザ内","分析なし","アカウント不要","ライセンスは任意"],"footerHome":"ホーム","footerSite":"ウェブサイト","footerEmail":"メール"},"de":{"privacyTitle":"Datenschutzerklärung","home":"Startseite","onThisPage":"Auf dieser Seite","lastUpdated":"Zuletzt aktualisiert: Dezember 2026","chips":["Rechnungen bleiben im Browser","Keine Analyse","Kein Konto","Lizenz optional"],"footerHome":"Startseite","footerSite":"Website","footerEmail":"E-Mail"},"es":{"privacyTitle":"Política de privacidad","home":"Inicio","onThisPage":"En esta página","lastUpdated":"Última actualización: diciembre de 2026","chips":["Las facturas se quedan en tu navegador","Sin analíticas","Sin cuenta","Licencia opcional"],"footerHome":"Inicio","footerSite":"Sitio web","footerEmail":"Correo"},"fr":{"privacyTitle":"Politique de confidentialité","home":"Accueil","onThisPage":"Sur cette page","lastUpdated":"Dernière mise à jour : décembre 2026","chips":["Les factures restent dans le navigateur","Aucune analyse","Sans compte","Licence facultative"],"footerHome":"Accueil","footerSite":"Site web","footerEmail":"E-mail"}};
+const CONFIG = {"name":"E-Rechnung Studio","icon":"icons/icon128.png","site":"https://annmax1983.com/extensions/erechnung"};
+const LANG_KEY = "erechnung-lang";
+(function () {
+  "use strict";
+
+  var select = document.getElementById("p-lang");
+  var observer = null;
+  var ui = function (lang) { return UI_ALL[lang] || UI_ALL.en; };
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value == null ? "" : value;
+  }
+
+  function detect() {
+    var codes = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < codes.length; i++) {
+      var code = String(codes[i] || "").toLowerCase();
+      if (code.indexOf("zh") === 0) return "zh";
+      if (code.indexOf("ja") === 0) return "ja";
+      if (code.indexOf("de") === 0) return "de";
+      if (code.indexOf("es") === 0) return "es";
+      if (code.indexOf("fr") === 0) return "fr";
+      if (code.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+
+  function initToc() {
+    if (observer) observer.disconnect();
+    var links = Array.prototype.slice.call(document.querySelectorAll("#p-toc a"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".policy-card"));
+    if (!links.length || !cards.length || typeof IntersectionObserver === "undefined") return;
+
+    function activate(id) {
+      links.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    }
+
+    observer = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (entry) { return entry.isIntersecting; });
+      if (visible.length) activate(visible[0].target.id);
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, 1] });
+
+    cards.forEach(function (card) { observer.observe(card); });
+    if (links[0]) links[0].classList.add("active");
+  }
+
+  function render(lang) {
+    var data = MODEL.langs[lang];
+    if (!data) return;
+    var u = ui(lang);
+
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.title = CONFIG.name + " — " + u.privacyTitle;
+
+    setText("p-eyebrow", u.privacyTitle);
+    setText("p-h1", CONFIG.name);
+    setText("p-h1-sub", u.privacyTitle);
+    setText("p-updated", u.lastUpdated);
+    setText("p-toc-title", u.onThisPage);
+
+    var summary = document.getElementById("p-summary");
+    if (summary) summary.innerHTML = data.summary || "";
+
+    var chips = document.getElementById("p-chips");
+    if (chips) {
+      chips.innerHTML = u.chips.map(function (chip) {
+        return '<span class="chip">' + esc(chip) + "</span>";
+      }).join("");
+    }
+
+    setText("p-footer-home", u.footerHome);
+    setText("p-footer-privacy", u.privacyTitle);
+    setText("p-footer-site", u.footerSite);
+    setText("p-footer-email", u.footerEmail || "Email");
+
+    var toc = document.getElementById("p-toc");
+    var sections = document.getElementById("p-sections");
+    if (!toc || !sections) return;
+    toc.innerHTML = "";
+    sections.innerHTML = "";
+
+    data.sections.forEach(function (section, index) {
+      var number = String(index + 1).padStart(2, "0");
+      var id = "section-" + (index + 1);
+
+      var link = document.createElement("a");
+      link.href = "#" + id;
+      link.innerHTML = "<span>" + number + "</span>" + esc(section.t);
+      toc.appendChild(link);
+
+      var card = document.createElement("article");
+      card.className = "policy-card";
+      card.id = id;
+      card.innerHTML = '<h2><span class="policy-num">' + number + "</span>" + esc(section.t) + '</h2><div class="policy-body">' + section.html + "</div>";
+      sections.appendChild(card);
+    });
+
+    initToc();
+  }
+
+  function storedLang() {
+    try { return localStorage.getItem(LANG_KEY); } catch (error) { return null; }
+  }
+
+  function remember(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (error) { /* storage can be blocked */ }
+  }
+
+  initToc();
+
+  if (select) {
+    var saved = storedLang();
+    var initial = saved && MODEL.langs[saved] ? saved : detect();
+    if (!MODEL.langs[initial]) initial = "en";
+    select.value = initial;
+    render(initial);
+    select.addEventListener("change", function () {
+      remember(select.value);
+      render(select.value);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+</script>
 </body>
 </html>

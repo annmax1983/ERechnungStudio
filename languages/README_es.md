@@ -1,64 +1,117 @@
-# E-Rechnung Studio — XRechnung y PDF
+# E-Rechnung Studio
 
-[English](../README.md) | [Deutsch](README_de.md) | Español | [Français](README_fr.md) | [日本語](README_ja.md) | [中文](README_zh.md)
+**XRechnung y PDF de factura, hechos en tu navegador.**
 
-Extensión de Chrome (Manifest V3) para crear **XRechnung 3.0 (UBL 2.1 / EN 16931)** y **PDF de facturas** legibles directamente en el navegador. Todos los datos —datos de la empresa, clientes, facturas, archivos XML y PDF— permanecen en tu dispositivo. Sin cuenta, sin subidas, sin telemetría.
+[English](../README.md) | [中文](README_zh.md) | [Deutsch](README_de.md) | Español | [日本語](README_ja.md) | [Français](README_fr.md)
 
-Para freelancers, autónomos y pequeñas empresas que facturan a clientes empresariales y organismos públicos, sin suscribirse a un software de contabilidad mensual.
+E-Rechnung Studio es una extensión para Chrome / Edge (Manifest V3) que crea facturas directamente en el navegador: XML **XRechnung 3.0 (UBL 2.1, EN 16931)** estructurado y un **PDF A4** legible. Los datos de empresa, clientes, facturas y archivos generados permanecen en tu dispositivo. Sin cuenta, sin subidas, sin telemetría.
 
-> Chrome / Edge · Manifest V3 · Procesamiento local · Permisos mínimos
+## Qué hace
 
-## Funciones
-
-- **Datos de empresa y datos bancarios**: remitente, persona de contacto, número fiscal/NIF-IVA, IBAN/BIC, condiciones de pago, formato de numeración
-- **Gestión de clientes**: crear, editar y buscar clientes; al emitir se copian como instantánea en la factura; historial de facturas e importes pendientes y vencidos por cliente
-- **Plantillas de servicios**: guarda una vez las líneas habituales e insértalas en el editor con un clic
-- **Editor de facturas** con vista previa en vivo (A4), vista previa real del PDF («Ver PDF») y totales en vivo
-  - Líneas con descripción, cantidad (valores decimales), unidad, precio unitario, tipo de IVA (19 %, 7 %, 0 %)
-  - Fecha o periodo de servicio, fecha de vencimiento, referencia del pedido, referencia del comprador/Leitweg-ID
-  - Régimen de pequeños empresarios (§ 19 UStG): IVA 0 %, categoría fiscal E, nota automática
-  - Reverse charge (B2B UE / § 13b UStG): IVA 0 %, categoría fiscal AE con VATEX-EU-AE, comprueba el NIF-IVA propio y el del cliente
-  - **Factura de anulación (Storno)**: anula una factura emitida (tipo de factura 381, cantidades/importes negativos, referencia a la factura original, nueva nota); la factura original no cambia y se marca como «Anulada». Las anulaciones no consumen cupo Free.
-- **Emitir y descargar**: asigna el número de factura (omite números ya usados y actualiza el contador al introducir un número manualmente), genera `<número>_Rechnung_<cliente>.xml` (XRechnung 3.0 UBL) y `<número>_Rechnung_<cliente>.pdf`, y guarda ambos localmente de forma inalterable
-- **GiroCode en el PDF**: código QR de pago SEPA (EPC069-12) con importe y concepto, escaneable por apps bancarias
-- **Recordatorio de pago**: para facturas pendientes, en un PDF de una página con referencia de factura, importe pendiente, nuevo plazo de pago (7 días), datos bancarios y GiroCode, sin afectar a la factura electrónica
-- **Comprobaciones antes de emitir**: campos obligatorios (§ 14 UStG / XRechnung), lógica de fechas, unicidad de números, suma de control IBAN, formato y dígito de control del NIF-IVA (NIF-IVA alemán, ISO 7064 MOD 11,10), comprobación de totales y redondeo
-- **Lista de facturas** con búsqueda, filtros (Pendientes / Vencidas / Pagadas / Emitidas / Borradores) y resumen anual (neto/bruto, importes pendientes y vencidos; con § 19 UStG, progreso hacia el límite de 100.000 € y —si se indica la facturación del año anterior— hacia el de 25.000 €); las facturas vencidas sin pagar se marcan en rojo; los borradores se pueden editar y eliminar, las facturas emitidas no cambian (se puede copiar o anular como nuevo borrador)
-- **Copia de seguridad**: exportación/importación JSON completa (datos de empresa, clientes, plantillas de servicios, facturas con XML y PDF), recordatorio tras 30 días sin copia y **archivo anual** en ZIP (XML, PDF y resumen CSV por año)
-- **Seis idiomas de interfaz** (alemán, inglés, español, francés, japonés y chino): sigue el idioma del navegador y, si no hay traducción, usa el alemán; los documentos de factura (PDF/XML) permanecen en alemán; procesamiento local y permisos mínimos
-
-## Free y Pro
-
-- **Free**: hasta 3 facturas por mes natural, con todas las funciones principales incluidas.
-- **Pro**: facturas ilimitadas y logotipo de la empresa en la factura y el PDF. Activación con clave de licencia.
-
-## Dos archivos de salida locales
-
-| Archivo | Contenido |
-|---|---|
-| `RE-2026-0001_Rechnung_Muster_AG.xml` | Estructura conforme a XRechnung 3.0, UBL 2.1 y EN 16931, con desglose de impuestos, datos de pago y direcciones electrónicas |
-| `RE-2026-0001_Rechnung_Muster_AG.pdf` | PDF A4 legible con tabla de líneas, totales, información de pago y números de página (varias páginas) |
-
-Nota: ZUGFeRD (PDF/A-3 con XML CII incrustado) está previsto para una versión futura; esta versión genera el XML XRechnung y un PDF separado.
+- **Datos de empresa y cuenta bancaria** — emisor, persona de contacto, número fiscal / NIF-IVA, IBAN/BIC, condiciones de pago y formato del número de factura.
+- **Clientes** — crea, edita y busca clientes; al emitir, sus datos se copian como instantánea en la factura. Cada cliente muestra historial de facturas e importes pendientes.
+- **Plantillas de servicio** — guarda líneas recurrentes una vez e insértalas en el editor con un clic.
+- **Editor de facturas** con vista previa A4 en vivo, vista previa real del PDF y totales en vivo:
+  - Líneas con descripción, cantidad (admite decimales), unidad, precio unitario e IVA del 19 %, 7 % o 0 %.
+  - Fecha de servicio o periodo de servicio, vencimiento, referencia de pedido, referencia del comprador / Leitweg-ID.
+  - **Régimen de pequeños empresarios (§ 19 UStG)**: IVA 0 %, categoría E, nota automática y campo opcional de facturación del año anterior para la comprobación del límite legal.
+  - **Inversión del sujeto pasivo (B2B UE / § 13b UStG)**: IVA 0 %, categoría AE con `VATEX-EU-AE`, comprueba ambos NIF-IVA.
+  - **Facturas de anulación (Storno)** — tipo 381, cantidades e importes negativos, referencia a la factura original y nota propia. La original no cambia y queda marcada como anulada. Las anulaciones no consumen cuota gratuita.
+- **Emitir y descargar** — asigna el número (salta números ya usados y avanza el contador tras un número manual), escribe `<número>_Rechnung_<cliente>.xml` y `.pdf`, y guarda ambos de forma inmutable en tu dispositivo.
+- **GiroCode en el PDF** — código QR de pago SEPA (EPC069-12) con importe y concepto, escaneable por apps bancarias.
+- **Recordatorio de pago** — para facturas abiertas, un PDF de una página con referencia a la factura, importe pendiente, nuevo vencimiento a siete días, datos bancarios y GiroCode.
+- **Validación antes de emitir** — campos obligatorios (§ 14 UStG / XRechnung), fechas, números duplicados, suma de control IBAN, formato y dígito de control del NIF-IVA alemán (ISO 7064 MOD 11,10), totales y redondeo.
+- **Lista de facturas** — búsqueda, filtros (Abiertas / Vencidas / Pagadas / Emitidas / Borradores), estado pagado, vencidas en rojo y resumen anual (neto, bruto, importes abiertos y vencidos; progreso del límite § 19, con facturación del año anterior si se indica). Los borradores se editan y eliminan; las facturas emitidas no cambian y pueden copiarse o anularse como nuevos borradores.
+- **Archivo anual y exportación** — ZIP por año con XML, PDF y resumen CSV; exportación CSV completa de todas las facturas para tu asesor (21 columnas, UTF-8 con BOM); copia de seguridad JSON completa con XML y PDF, con recordatorio si no se ha hecho copia en 30 días.
+- **Seis idiomas de interfaz** — alemán, inglés, español, francés, japonés y chino. Los documentos de factura (PDF y XML) siguen en alemán, conforme al texto legal.
 
 ## Privacidad y permisos
 
-| Permiso | Finalidad |
+| Permiso | Para qué se usa |
 |---|---|
-| `storage` | Guardar localmente datos de empresa, clientes, contador de números y ajustes |
-| `unlimitedStorage` | Mayores volúmenes de datos locales (logotipo, datos de facturas) |
-| `downloads` | Descargar XML/PDF/copia de seguridad |
-| `host_permissions: https://api.annmax1983.com/*` | Exclusivamente para activar y validar la licencia |
+| `storage` | Guardar datos de empresa, clientes, contadores, ajustes y estado de licencia en local |
+| `unlimitedStorage` | Registros de facturas locales más grandes y el logotipo de empresa |
+| `downloads` | Descargar XML, PDF, recordatorio, CSV, archivo ZIP y copia JSON |
+| `https://api.annmax1983.com/*` | Solo activación y validación de licencia |
 
-- Sin content scripts, sin acceso a sitios web, sin permisos `tabs`/`scripting`
-- Ninguna petición de red salvo la validación de la licencia (solo con clave de licencia; los usuarios Free no generan ninguna)
-- Sin código remoto; todos los scripts y `pdf-lib` van empaquetados localmente (CSP `script-src 'self'`)
+- Sin content scripts, sin acceso a las páginas que visitas, sin permisos `tabs` ni `scripting`.
+- Sin analíticas, sin telemetría, sin cuenta. Las funciones gratuitas no hacen ninguna petición de red.
+- Sin código remoto: todos los scripts y `pdf-lib` van incluidos en el paquete (CSP `script-src 'self'`).
 
-## Aviso legal
+## Gratis vs Pro
 
-El software ayuda a crear facturas y comprueba campos obligatorios y totales. No sustituye el asesoramiento fiscal o jurídico. Los plazos legales de conservación y el archivo correcto de los archivos XML son responsabilidad del usuario. En caso de duda, revisa las facturas con tu asesor fiscal.
+- **Gratis** — hasta 3 facturas emitidas por mes natural (Europe/Berlin). Incluye todas las funciones principales: editor, XML XRechnung y PDF, GiroCode, Storno, recordatorio de pago, exportación CSV, archivo anual y copia de seguridad. Los borradores son ilimitados y las anulaciones no consumen cuota.
+- **Pro** — facturas ilimitadas y logotipo de empresa en la factura y el PDF. Licencia única, sin suscripción.
 
-## Contacto
+La licencia se comprueba como máximo cada dos horas. Sin clave de licencia no se hace ninguna petición de red; si el servidor no responde, una licencia en caché no caducada sigue funcionando.
 
-- Sitio web: <https://annmax1983.com/extensions/erechnung>
-- Comentarios: <mailto:support@annmax1983.com>
+## Compilación
+
+```bash
+npm install
+npm test                  # node --test tests/*.test.mjs — 75 pruebas
+npm run locales           # regenerar _locales/<lang>/messages.json desde scripts/locales-data.mjs
+npm run locales:check     # comprobar los seis idiomas (claves, marcadores, longitudes)
+npm run icons             # generar icons/icon{16,32,48,128,220}.png
+npm run build             # minificar, comprobar y escribir publish/erechnung-studio-v<version>.zip
+```
+
+`npm run build` se niega a crear el paquete si las versiones no coinciden, si falta un archivo referenciado por el manifest o una página empaquetada, si a un idioma le falta una clave o si una clave `data-i18n` usada en HTML/JS no tiene mensaje.
+
+## Capturas para la tienda
+
+```bash
+node tools/shoot.js
+```
+
+Genera cinco capturas de 1280×800 (tamaño de Chrome Web Store y Edge Add-ons), `promo.png` de 1400×560 y `erechnung-promo.png` de 440×280. Cada captura es la página real del espacio de trabajo con `chrome.*` respondido por `tools/harness/mock-chrome.js`; Chrome 137+ rechaza `--load-extension` desde la línea de comandos, así que la extensión nunca se instala de verdad. `promo.html` es la pieza de 1400×560.
+
+## Páginas
+
+`index.html` (página de presentación) y `privacy-policy.html` se publican con la ficha de la tienda. Ambos llevan su propio modelo en seis idiomas y un pequeño renderizador. Los textos están en `tools/make-pages.js`; ejecuta `node tools/make-pages.js` para regenerarlas desde `tools/templates/`: edita los datos, no el marcado generado. `promo.html` es la pieza promocional de 1400×560.
+
+## Estructura
+
+```
+manifest.json         manifest MV3 (permisos, iconos, popup, service worker)
+background.js         service worker: abre la pestaña del espacio de trabajo
+license.js            cliente de licencia (activar / validar / caché)
+lib/format.js         formato y análisis alemán, importes en céntimos enteros
+lib/iban.js           validación, formato y normalización de IBAN
+lib/calc.js           cálculo de líneas e impuestos, redondeo, § 19, inversión del sujeto pasivo, Storno
+lib/numbering.js      formato de numeración y contadores por año
+lib/validate.js       campos obligatorios, fechas, reglas fiscales, IBAN y NIF-IVA
+lib/vatid.js          formato y dígito de control del NIF-IVA alemán (ISO 7064 MOD 11,10)
+lib/xml-ubl.js        serialización XRechnung 3.0 UBL 2.1
+lib/pdf.js            PDF con pdf-lib, GiroCode y recordatorio de pago
+lib/insights.js       vencimiento, resúmenes de clientes, recordatorio de copia, límites § 19
+lib/storage.js        chrome.storage.local + IndexedDB para facturas y archivos
+lib/backup.js         copia y restauración JSON completa
+lib/csv.js            exportación CSV de todas las facturas
+lib/quota.js          cuota mensual gratuita (Europe/Berlin)
+lib/girocode.js       carga útil GiroCode EPC069-12
+lib/zip-store.js      escritor ZIP para el archivo anual
+lib/i18n.js           interfaz en seis idiomas con chrome.i18n y respaldo en alemán
+lib/vendor/           pdf-lib y qrcode-generator incluidos
+app/                  espacio de trabajo: lista, editor, clientes, ajustes, licencia, ayuda
+popup/                popup de barra: entrada, cuota, facturas recientes, licencia
+_locales/             seis idiomas de interfaz (generados desde scripts/locales-data.mjs)
+icons/                iconos de la extensión
+scripts/              build, iconos, datos y generador de idiomas
+tests/                pruebas node --test
+store-listing/        seis descripciones de tienda
+screenshots/          capturas y piezas promocionales
+tools/                harness de capturas, plantillas y generador de páginas
+languages/            README_de / es / fr / ja / zh
+```
+
+## Límites conocidos
+
+- Los documentos de factura (PDF y XML) siguen en alemán independientemente del idioma de la interfaz.
+- Esta versión genera XML XRechnung y un PDF separado. ZUGFeRD (PDF/A-3 con XML CII incrustado) no está incluido.
+- No se incluye el validador KoSIT y XRechnung 4.0 aún no está implementado; revisa tus XML con tu asesor o el validador oficial si necesitas validación formal.
+- La extensión no envía facturas por correo ni las guarda en la nube; escribe archivos en tu carpeta de descargas.
+- Chrome y Microsoft Edge de escritorio (Manifest V3, Chrome 116+). Sin relación con Google ni Microsoft.
+- E-Rechnung Studio ayuda a crear y comprobar facturas; no es asesoramiento fiscal ni jurídico. La conservación y el archivo legal de las facturas siguen siendo tu responsabilidad.
+
+Más herramientas y soporte: https://annmax1983.com/extensions/erechnung
